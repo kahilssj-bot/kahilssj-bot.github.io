@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio Kahil Khamis</title>
+<meta name="description" content="Portfolio de Kahil Khamis, étudiant en BTS SIO option SISR, à la recherche d'une alternance technicien informatique.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#141a33;--bg2:#1e2448;--card:rgba(255,255,255,.04);--line:rgba(255,255,255,.08);--turq:#1fa5a0;--orange:#ff7a50;--violet:#6c5ce7;--green:#2ecc71;--text:#eef0f8;--soft:#c1c6de;--muted:#8a91b4;--head:'Space Grotesk',system-ui,sans-serif;--body:'Inter',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--text);font-family:var(--body);line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body{background:#04131f}
+#sea{position:fixed;inset:0;z-index:-3;pointer-events:none;background:linear-gradient(180deg,#1b8fb0 0%,#0e5f86 22%,#0a3a5c 48%,#071f36 72%,#020812 100%);transform-origin:top;will-change:transform}
+#abyss{position:fixed;inset:0;z-index:-2;pointer-events:none;background:#01050c;opacity:0;transition:opacity .2s linear}
+#ocean{position:fixed;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
+body::before{content:'';position:fixed;z-index:-1;inset:-20% -10% auto;height:70%;pointer-events:none;background:repeating-linear-gradient(100deg,rgba(255,255,255,.07) 0 40px,transparent 40px 120px,rgba(255,255,255,.05) 120px 150px,transparent 150px 260px);filter:blur(14px);mask-image:linear-gradient(180deg,#000,transparent);-webkit-mask-image:linear-gradient(180deg,#000,transparent);animation:rays 14s ease-in-out infinite alternate;opacity:var(--light,1)}
+@keyframes rays{to{transform:translateX(60px) skewX(-4deg)}}
+.jelly{position:fixed;z-index:-1;top:130px;right:7%;width:90px;pointer-events:none;animation:swimj 7s ease-in-out infinite}
+.jelly .bell{width:90px;height:62px;border-radius:50% 50% 18% 18%/80% 80% 20% 20%;background:radial-gradient(ellipse at 50% 30%,rgba(255,190,240,.9),rgba(196,120,255,.55) 55%,rgba(108,92,231,.15));box-shadow:0 0 calc(18px + 40px*var(--deep,0)) rgba(214,140,255,calc(.35 + .6*var(--deep,0)));animation:pulsej 2.4s ease-in-out infinite}
+.jelly .t{position:absolute;top:52px;width:2px;height:90px;border-radius:2px;background:linear-gradient(rgba(230,170,255,.7),transparent);transform-origin:top;animation:wave 2.4s ease-in-out infinite}
+.jelly .t:nth-child(2){left:22px}.jelly .t:nth-child(3){left:36px;height:120px;animation-delay:-.6s}.jelly .t:nth-child(4){left:52px;height:100px;animation-delay:-1.2s}.jelly .t:nth-child(5){left:66px;animation-delay:-1.8s}
+@keyframes pulsej{50%{transform:scale(1.08,.9)}}
+@keyframes wave{50%{transform:rotate(8deg)}}
+@keyframes swimj{50%{transform:translateY(-26px)}}
+.depth{position:fixed;z-index:9;right:18px;bottom:18px;font-family:var(--head);font-size:12px;letter-spacing:.08em;color:rgba(200,240,255,.75);background:rgba(4,19,31,.55);border:1px solid rgba(120,220,255,.2);backdrop-filter:blur(8px);padding:7px 12px;border-radius:30px;pointer-events:none}
+.depth b{color:#7fe3ff;font-weight:600}
+@media (max-width:920px){.jelly{transform:scale(.6);right:2%;top:90px}}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:10;background:rgba(20,26,51,.7);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:20px;height:68px}
+.logo{font-family:var(--head);font-weight:700;font-size:18px}
+.links{display:flex;gap:6px}
+.links a{font-size:14px;font-weight:500;color:var(--soft);padding:8px 14px;border-radius:30px;transition:.2s}
+.links a:hover{color:var(--text);background:var(--card)}
+.links a.active{color:var(--text);background:rgba(31,165,160,.15)}
+.btn{display:inline-flex;align-items:center;gap:8px;font-size:14.5px;font-weight:600;padding:12px 22px;border-radius:40px;border:1px solid var(--line);background:var(--card);color:var(--text);transition:transform .2s,box-shadow .2s,border-color .2s;cursor:pointer}
+.btn:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.2)}
+.btn svg{width:17px;height:17px}
+.btn-main{background:linear-gradient(135deg,var(--turq),#28b9a8);border-color:transparent;color:#08111f}
+.btn-main:hover{box-shadow:0 10px 28px rgba(31,165,160,.35);border-color:transparent}
+.btn-sm{padding:8px 16px;font-size:13.5px}
+section{padding:110px 0}
+.hero{padding:90px 0 100px}
+.hero-grid{max-width:1080px}
+.hero-grid>div{max-width:760px}
+.hero p.txt{max-width:680px!important}
+.status{display:inline-flex;align-items:center;gap:10px;font-size:13.5px;font-weight:500;color:var(--green);background:rgba(46,204,113,.09);border:1px solid rgba(46,204,113,.28);padding:6px 14px;border-radius:30px}
+.status::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(46,204,113,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(46,204,113,0)}100%{box-shadow:0 0 0 0 rgba(46,204,113,0)}}
+.hero h1{font-family:var(--head);font-size:clamp(42px,6.5vw,72px);font-weight:700;line-height:1.02;letter-spacing:-.035em;margin:22px 0 14px}
+.hero h1 span{background:linear-gradient(90deg,var(--turq),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .role{font-family:var(--head);font-size:20px;font-weight:500;color:var(--soft);margin-bottom:22px}
+.hero .role b{color:var(--orange);font-weight:600}
+.hero p.txt{color:var(--soft);font-size:16.5px;max-width:560px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.facts{display:flex;flex-wrap:wrap;gap:28px;margin-top:40px;padding-top:28px;border-top:1px solid var(--line)}
+.facts div{display:flex;flex-direction:column}
+.facts small{font-size:12.5px;color:var(--muted)}
+.facts strong{font-family:var(--head);font-size:16px;font-weight:600}
+.sec-head{margin-bottom:54px}
+.eyebrow{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--turq);margin-bottom:10px}
+.sec-head h2{font-family:var(--head);font-size:clamp(30px,4.5vw,44px);font-weight:700;letter-spacing:-.025em;line-height:1.15}
+.sec-head p{color:var(--muted);margin-top:10px;max-width:560px}
+.timeline{position:relative;max-width:820px}
+.timeline::before{content:'';position:absolute;left:11px;top:6px;bottom:6px;width:2px;border-radius:2px;background:linear-gradient(var(--orange),var(--turq),var(--violet));opacity:.55}
+.t-item{position:relative;padding-left:52px;margin-bottom:26px}
+.t-item:last-child{margin-bottom:0}
+.t-dot{position:absolute;left:0;top:26px;width:24px;height:24px;border-radius:50%;background:var(--bg);border:3px solid var(--turq)}
+.t-item.now .t-dot{border-color:var(--orange);animation:pulseO 2s infinite}
+@keyframes pulseO{0%{box-shadow:0 0 0 0 rgba(255,122,80,.5)}70%{box-shadow:0 0 0 10px rgba(255,122,80,0)}100%{box-shadow:0 0 0 0 rgba(255,122,80,0)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 28px;transition:transform .25s,border-color .25s,background .25s}
+.card:hover{transform:translateY(-4px);border-color:rgba(31,165,160,.4);background:rgba(255,255,255,.055)}
+.card-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:12px}
+.tag{font-size:12.5px;font-weight:600;padding:4px 12px;border-radius:30px;background:rgba(31,165,160,.13);color:#80ded8}
+.tag-o{background:rgba(255,122,80,.12);color:var(--orange)}
+.tag-g{background:rgba(46,204,113,.12);color:var(--green)}
+.card h3{font-family:var(--head);font-size:21px;font-weight:600;letter-spacing:-.01em;line-height:1.3}
+.org{color:var(--turq);font-weight:500;margin-top:3px}
+.card p,.card li{color:var(--soft);font-size:15px}
+.card p{margin-top:10px}
+.card ul{list-style:none;margin-top:14px}
+.card li{position:relative;padding-left:22px;margin:8px 0}
+.card li::before{content:'';position:absolute;left:0;top:10px;width:8px;height:8px;border-radius:50%;background:var(--turq)}
+.exp-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:22px}
+.exp-logo{width:54px;height:54px;border-radius:16px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(31,165,160,.25),rgba(108,92,231,.25));margin-bottom:18px;color:var(--turq)}
+.exp-logo svg{width:26px;height:26px}
+.wanted{border:1.5px dashed rgba(255,122,80,.45);background:linear-gradient(160deg,rgba(255,122,80,.07),rgba(108,92,231,.06));display:flex;flex-direction:column}
+.wanted .exp-logo{background:rgba(255,122,80,.14);color:var(--orange)}
+.wanted .btn{margin-top:auto;align-self:flex-start}
+.wanted p{margin-bottom:22px}
+.table-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:20px}
+.synth{width:100%;border-collapse:collapse;min-width:640px}
+.synth th,.synth td{padding:18px 20px;border-bottom:1px solid var(--line);text-align:center}
+.synth th{font-family:var(--head);font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:rgba(255,255,255,.03)}
+.synth th:first-child,.synth td:first-child{text-align:left}
+.synth tbody tr:last-child td{border-bottom:none}
+.synth tbody tr{transition:background .2s}
+.synth tbody tr:hover{background:rgba(31,165,160,.06)}
+.synth td b{display:block;font-family:var(--head);font-size:16px;font-weight:600}
+.synth td small{color:var(--muted);font-size:13.5px}
+.lv{display:inline-flex;width:30px;height:30px;border-radius:50%;align-items:center;justify-content:center;font-size:14px;font-weight:700}
+.lv1{background:rgba(255,122,80,.15);color:var(--orange)}
+.lv2{background:rgba(31,165,160,.16);color:var(--turq)}
+.lv3{background:rgba(46,204,113,.16);color:var(--green)}
+.off{display:inline-block;width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.1)}
+.sub-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.lang{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line)}
+.lang:last-child{border:none;padding-bottom:0}
+.lang b{font-family:var(--head);font-weight:600;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.chips span{font-size:13.5px;padding:7px 14px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--soft)}
+.card-title{font-family:var(--head);font-size:18px;font-weight:600}
+.projects{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
+.empty{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:56px 28px;border:1.5px dashed rgba(255,255,255,.14);border-radius:20px;background:rgba(255,255,255,.02)}
+.empty .exp-logo{margin-bottom:6px}
+.empty h3{font-family:var(--head);font-size:20px;font-weight:600}
+.empty p{color:var(--muted);font-size:15px}
+.veille-theme{display:flex;align-items:center;gap:18px;margin-bottom:56px;padding:22px 26px;border-radius:20px;background:linear-gradient(135deg,rgba(31,165,160,.1),rgba(108,92,231,.1));border:1px solid rgba(31,165,160,.25)}
+.veille-theme .exp-logo{margin:0;flex-shrink:0}
+.veille-theme small{display:block;font-size:12.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--turq)}
+.veille-theme b{font-family:var(--head);font-size:20px;font-weight:600;line-height:1.35}
+.sub-title{font-family:var(--head);font-size:24px;font-weight:600;letter-spacing:-.01em;margin:0 0 8px}
+.sub-lead{color:var(--muted);margin-bottom:24px;max-width:680px}
+.block{margin-top:72px}
+.block:first-of-type{margin-top:0}
+.lead-txt{font-size:16.5px;line-height:1.8;color:var(--soft);max-width:780px;margin-bottom:24px}
+.lead-txt b{color:var(--text);font-weight:600}
+.acc{border-top:1px solid var(--line)}
+.acc:last-child{border-bottom:1px solid var(--line)}
+.acc summary{list-style:none;display:flex;align-items:center;gap:16px;padding:20px 4px;cursor:pointer;font-family:var(--head);font-size:18px;font-weight:600;transition:color .2s}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary:hover{color:var(--turq)}
+.acc summary .n{font-size:13px;font-weight:600;color:var(--muted);width:24px}
+.acc summary .plus{margin-left:auto;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--turq);font-size:18px;font-weight:400;transition:transform .3s,background .3s}
+.acc[open] summary .plus{transform:rotate(45deg);background:rgba(31,165,160,.12)}
+.acc-body{padding:0 4px 26px 40px;color:var(--soft);font-size:15px;max-width:820px;animation:fadeIn .35s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-4px)}}
+.acc-body p{margin-bottom:12px}
+.acc-body b{color:var(--text);font-weight:600}
+.acc-body ul{list-style:none;margin:6px 0 12px}
+.acc-body li{position:relative;padding-left:20px;margin:9px 0}
+.acc-body li::before{content:'';position:absolute;left:0;top:10px;width:6px;height:6px;border-radius:50%;background:var(--turq)}
+.note{margin-top:14px;padding:14px 18px;border-radius:12px;background:rgba(31,165,160,.07);border-left:3px solid var(--turq);font-size:14.5px}
+.note b{color:var(--turq)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:step}
+.step{counter-increment:step}
+.step::before{content:counter(step,decimal-leading-zero);display:block;font-family:var(--head);font-size:30px;font-weight:700;line-height:1;margin-bottom:14px;background:linear-gradient(90deg,var(--turq),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.step h3{font-size:17px}
+.step p{font-size:14.5px;margin-top:8px}
+.kw{margin-top:22px;color:var(--muted);font-size:14.5px}
+.kw b{color:var(--text);font-weight:600}
+.kw span{color:var(--orange)}
+.news{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;align-items:start}
+.news .card{display:flex;flex-direction:column}
+.news .card>p{margin-top:12px}
+.more{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+.more summary{list-style:none;cursor:pointer;font-size:14px;font-weight:600;color:var(--turq);display:inline-flex;align-items:center;gap:8px}
+.more summary::-webkit-details-marker{display:none}
+.more summary::after{content:'↓';transition:transform .3s}
+.more[open] summary::after{transform:rotate(180deg)}
+.more-body{margin-top:14px;animation:fadeIn .35s ease}
+.more-body h4{font-family:var(--head);font-size:14px;font-weight:600;color:var(--text);margin:14px 0 4px}
+.more-body h4:first-child{margin-top:0}
+.more-body p{font-size:14.5px;color:var(--soft)}
+.src{margin-top:auto;padding-top:16px;font-size:13px;color:var(--muted)}
+.src a{color:var(--turq)}
+.src a:hover{text-decoration:underline}
+footer{border-top:1px solid var(--line);padding:34px 0 72px;color:var(--muted);font-size:14px}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.foot a:hover{color:var(--turq)}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (max-width:920px){
+.exp-grid,.sub-grid,.news{grid-template-columns:1fr}
+.steps{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+section{padding:80px 0}
+.hero{padding:50px 0 70px}
+.nav-in{height:auto;padding:12px 0;flex-wrap:wrap;gap:10px}
+.nav-cv{display:none}
+.links{width:100%;overflow-x:auto;scrollbar-width:none}
+.links a{white-space:nowrap;padding:7px 12px;font-size:13.5px}
+.card{padding:22px}
+.t-item{padding-left:42px}
+.steps{grid-template-columns:1fr}
+.acc-body{padding-left:4px}
+.veille-theme{flex-direction:column;align-items:flex-start}
+.facts{gap:20px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="sea" aria-hidden="true"></div>
+<div id="abyss" aria-hidden="true"></div>
+<canvas id="ocean" aria-hidden="true"></canvas>
+<div class="jelly" aria-hidden="true"><div class="bell"></div><i class="t"></i><i class="t"></i><i class="t"></i><i class="t"></i></div>
+<div class="depth" aria-hidden="true">Profondeur <b id="dm">0 m</b></div>
+
+<nav>
+  <div class="wrap nav-in">
+    <a href="#apropos" class="logo">Kahil Khamis</a>
+    <div class="links">
+      <a href="#apropos">À propos</a>
+      <a href="#parcours">Parcours</a>
+      <a href="#experiences">Expériences</a>
+      <a href="#competences">Compétences</a>
+      <a href="#veille">Veille</a>
+      <a href="#realisations">Réalisations</a>
+    </div>
+    <a href="mailto:kahilssj@gmail.com" class="btn btn-main btn-sm nav-cv">Me contacter</a>
+  </div>
+</nav>
+
+<main>
+
+<section id="apropos" class="hero">
+  <div class="wrap hero-grid">
+    <div class="reveal">
+      <span class="status">Disponible pour une alternance</span>
+      <h1>Kahil <span>Khamis</span></h1>
+      <p class="role">Étudiant BTS SIO option SISR · <b>futur technicien informatique</b></p>
+      <p class="txt">Étudiant en 2e année de BTS SIO SISR à l’IPSSI, je recherche une alternance comme technicien informatique : support utilisateurs, gestion de parc informatique et administration Active Directory au sein d’une DSI. Mon stage chez BNP Paribas Personal Finance m’a confirmé mon goût pour le travail en équipe dans un environnement IT structuré et mon attrait pour la sécurisation des systèmes d’information.</p>
+      <div class="cta">
+        <a href="mailto:kahilssj@gmail.com" class="btn btn-main"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Me contacter</a>
+      </div>
+      <div class="facts">
+        <div><small>Formation</small><strong>BTS SIO SISR · IPSSI</strong></div>
+        <div><small>Rythme</small><strong>1 sem. / 1 sem.</strong></div>
+        <div><small>Localisation</small><strong>Île-de-France</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="parcours">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Parcours scolaire</span>
+      <h2>Ma formation</h2>
+    </div>
+    <div class="timeline">
+      <div class="t-item now reveal">
+        <div class="t-dot"></div>
+        <div class="card">
+          <div class="card-top"><span class="tag">2026 – 2027</span><span class="tag tag-o">En cours</span></div>
+          <h3>BTS SIO — 2e année, option SISR</h3>
+          <div class="org">IPSSI</div>
+          <p>Administration systèmes et réseaux (Windows Server, Active Directory), sécurité, virtualisation et supervision d’infrastructure.</p>
+        </div>
+      </div>
+      <div class="t-item reveal">
+        <div class="t-dot"></div>
+        <div class="card">
+          <div class="card-top"><span class="tag">2025 – 2026</span><span class="tag tag-g">Validé</span></div>
+          <h3>BTS SIO — 1re année</h3>
+          <div class="org">IPSSI</div>
+          <p>Bases des systèmes et des réseaux informatiques.</p>
+        </div>
+      </div>
+      <div class="t-item reveal">
+        <div class="t-dot"></div>
+        <div class="card">
+          <div class="card-top"><span class="tag">2025</span><span class="tag tag-g">Obtenu</span></div>
+          <h3>Baccalauréat Général</h3>
+          <div class="org">Lycée Camille Claudel</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experiences">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Expériences professionnelles</span>
+      <h2>Sur le terrain</h2>
+    </div>
+    <div class="exp-grid">
+      <article class="card reveal">
+        <div class="exp-logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></svg></div>
+        <div class="card-top"><span class="tag">4 mai – 10 juin 2026</span><span class="tag tag-g">Stage 1re année</span></div>
+        <h3>BNP Paribas Personal Finance</h3>
+        <div class="org">Levallois-Perret</div>
+        <ul>
+          <li>Intégration et collaboration au sein d’une équipe IT en environnement bancaire structuré</li>
+          <li>Découverte de l’organisation d’une DSI et de ses méthodes de travail</li>
+        </ul>
+      </article>
+      <article class="card wanted reveal">
+        <div class="exp-logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div>
+        <div class="card-top"><span class="tag tag-o">Recherche en cours</span></div>
+        <h3>Alternance — 2e année</h3>
+        <p>Votre entreprise ici ? Je suis disponible pour une alternance de technicien informatique, au rythme d’1 semaine en entreprise et 1 semaine en cours.</p>
+        <a href="mailto:kahilssj@gmail.com?subject=Alternance%20technicien%20informatique" class="btn btn-main btn-sm">Me contacter</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="competences">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Compétences</span>
+      <h2>Systèmes & réseaux</h2>
+    </div>
+    <div class="table-wrap reveal"><table class="synth" id="skills"></table></div>
+    <div class="sub-grid">
+      <div class="card reveal">
+        <div class="card-title">Langues</div>
+        <div class="lang" style="margin-top:6px"><b>Français</b><span class="tag">Natif</span></div>
+        <div class="lang"><b>Anglais</b><span class="tag">B1 / B2</span></div>
+      </div>
+      <div class="card reveal">
+        <div class="card-title">Qualités</div>
+        <div class="chips"><span>Travail en équipe</span><span>Rigueur</span><span>Sens du service</span><span>Autonomie</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="veille">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Veille technologique</span>
+      <h2>Rester à jour</h2>
+      <p>Comment je surveille l’actualité informatique, et ce que j’en retiens.</p>
+    </div>
+
+    <div class="veille-theme reveal">
+      <div class="exp-logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></div>
+      <div><small>Mon sujet de veille</small><b>Les rançongiciels et la sauvegarde des données en entreprise</b></div>
+    </div>
+
+    <div class="block">
+      <h3 class="sub-title reveal">Comprendre le sujet</h3>
+      <p class="lead-txt reveal">Un <b>rançongiciel</b> (ransomware) est un logiciel malveillant qui <b>chiffre les fichiers</b> d’une entreprise pour les rendre illisibles, puis exige une <b>rançon</b> pour les débloquer. C’est la menace la plus redoutée par les entreprises. La meilleure protection est simple : <b>avoir de bonnes sauvegardes</b>, pour pouvoir tout restaurer sans payer.</p>
+
+      <div class="reveal">
+        <details class="acc">
+          <summary><span class="n">01</span>Comment se déroule une attaque ?<span class="plus">+</span></summary>
+          <div class="acc-body">
+            <ul>
+              <li><b>L’entrée :</b> le plus souvent un mail piégé (phishing), un mot de passe volé ou une faille non corrigée.</li>
+              <li><b>La propagation :</b> le pirate se déplace dans le réseau et cherche les serveurs importants… et les sauvegardes, pour les détruire.</li>
+              <li><b>Le chiffrement :</b> d’un coup, tous les fichiers deviennent illisibles. Un message demande une rançon, souvent en bitcoins.</li>
+              <li><b>La double extorsion :</b> souvent, le pirate a aussi volé les données et menace de les publier.</li>
+            </ul>
+            <div class="note"><b>À retenir :</b> payer ne garantit pas de récupérer ses données, et l’ANSSI déconseille de payer.</div>
+          </div>
+        </details>
+        <details class="acc">
+          <summary><span class="n">02</span>La règle de sauvegarde 3-2-1<span class="plus">+</span></summary>
+          <div class="acc-body">
+            <p>C’est la règle de base recommandée par l’ANSSI pour ne jamais perdre ses données :</p>
+            <ul>
+              <li><b>3 copies</b> des données : l’original et deux sauvegardes.</li>
+              <li><b>2 supports différents :</b> par exemple un NAS et une bande ou un disque externe.</li>
+              <li><b>1 copie hors ligne</b> ou hors site : débranchée du réseau, donc impossible à chiffrer par le rançongiciel.</li>
+            </ul>
+            <div class="note"><b>La version moderne, 3-2-1-1-0 :</b> on ajoute 1 copie <b>immuable</b> (impossible à modifier ou effacer pendant un temps donné) et <b>0 erreur</b> lors des tests de restauration.</div>
+          </div>
+        </details>
+        <details class="acc">
+          <summary><span class="n">03</span>Les types de sauvegarde<span class="plus">+</span></summary>
+          <div class="acc-body">
+            <ul>
+              <li><b>Complète :</b> on copie tout. C’est simple à restaurer mais long et volumineux.</li>
+              <li><b>Incrémentale :</b> on copie seulement ce qui a changé depuis la dernière sauvegarde. C’est rapide, mais la restauration demande toutes les sauvegardes de la chaîne.</li>
+              <li><b>Différentielle :</b> on copie ce qui a changé depuis la dernière sauvegarde complète. C’est un compromis entre les deux.</li>
+            </ul>
+            <div class="note"><b>Exemple classique :</b> une sauvegarde complète le week-end, puis une incrémentale chaque soir de la semaine.</div>
+          </div>
+        </details>
+        <details class="acc">
+          <summary><span class="n">04</span>Le rôle du technicien<span class="plus">+</span></summary>
+          <div class="acc-body">
+            <ul>
+              <li><b>Mettre en place les sauvegardes</b> en respectant la règle 3-2-1 et les automatiser.</li>
+              <li><b>Tester régulièrement la restauration :</b> une sauvegarde jamais testée ne vaut rien.</li>
+              <li><b>Rédiger une procédure de restauration</b> pour savoir quoi faire le jour J.</li>
+              <li><b>Réduire les risques :</b> mises à jour, double authentification, droits limités, sensibilisation au phishing.</li>
+              <li><b>Réagir en cas d’attaque :</b> isoler les machines touchées du réseau, prévenir les responsables et ne pas éteindre les preuves.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <div class="block">
+      <h3 class="sub-title reveal">Lien avec mes projets</h3>
+      <p class="sub-lead reveal">Un projet concret qui m’a sensibilisé à la sécurité d’une infrastructure.</p>
+      <article class="card reveal">
+        <div class="card-top"><span class="tag">Janvier – avril 2026</span><span class="tag tag-g">IPSSI</span></div>
+        <h3>Projet laboratoire GSB</h3>
+        <p>Projet d’infrastructure réseau réalisé en 1re année pour le laboratoire fictif GSB : découpage du réseau en sous-réseaux, attribution des adresses IP, des masques et des passerelles, puis configuration des routeurs, des switchs et des postes sur du matériel Cisco.</p>
+        <details class="more">
+          <summary>Ce que ce projet a apporté à ma veille</summary>
+          <div class="more-body">
+            <h4>Ce que j’ai compris</h4>
+            <p>Une infrastructure demande beaucoup de travail à construire : configurations, adressage, tests. Si un rançongiciel chiffre tout et qu’il n’y a pas de sauvegarde, tout ce travail et toutes les données sont perdus.</p>
+            <h4>Ce que je surveille depuis</h4>
+            <p>Les attaques par rançongiciel en France, les recommandations de l’ANSSI sur la sauvegarde et les bonnes pratiques pour protéger un système d’information.</p>
+            <h4>Ce que ça change pour moi</h4>
+            <p>Sauvegarder les configurations des équipements, appliquer la règle 3-2-1 et tester la restauration.</p>
+          </div>
+        </details>
+      </article>
+    </div>
+
+    <div class="block">
+      <h3 class="sub-title reveal">Méthodologie d’alerte</h3>
+      <p class="sub-lead reveal">Ma méthode en 4 étapes.</p>
+      <div class="steps">
+        <div class="card step reveal">
+          <h3>Sources fiables</h3>
+          <p>Sources officielles (ANSSI, CERT-FR, Cybermalveillance.gouv.fr), médias spécialisés (LeMagIT, IT-Connect, Le Monde Informatique) et créateurs comme Micode sur YouTube et TikTok.</p>
+        </div>
+        <div class="card step reveal">
+          <h3>Alertes automatiques</h3>
+          <p>Des Google Alertes et des flux RSS regroupés dans Feedly : chaque nouvel article sur mes mots-clés arrive directement à moi.</p>
+        </div>
+        <div class="card step reveal">
+          <h3>Tri et vérification</h3>
+          <p>Une vidéo ou un post me sert à découvrir une info. Je la recoupe ensuite avec au moins deux sources, dont une officielle.</p>
+        </div>
+        <div class="card step reveal">
+          <h3>Synthèse</h3>
+          <p>Chaque mois, une fiche par sujet : le fait, la date, la source et l’impact pour un technicien systèmes et réseaux.</p>
+        </div>
+      </div>
+      <p class="kw reveal"><b>Mots-clés surveillés :</b> <span>rançongiciel</span> · <span>ransomware</span> · <span>sauvegarde 3-2-1</span> · <span>cyberattaque France</span> · <span>ANSSI</span> · <span>restauration</span></p>
+
+      <div class="reveal" style="margin-top:22px">
+        <details class="acc">
+          <summary><span class="n">→</span>Exemple : d’une alerte à une fiche de veille<span class="plus">+</span></summary>
+          <div class="acc-body">
+            <ul>
+              <li><b>1. Alerte reçue (septembre 2026) :</b> Google Alertes « rançongiciel » m’envoie le Cyberhebdo de LeMagIT, qui recense les attaques de la semaine.</li>
+              <li><b>2. Vérification :</b> je retrouve les mêmes attaques dans d’autres médias et je vérifie les chiffres sur le site de l’ANSSI.</li>
+              <li><b>3. Analyse :</b> je compare deux victimes : une association française qui a perdu 20 ans de données, et des communes portugaises qui ont redémarré vite grâce à leurs sauvegardes.</li>
+              <li><b>4. Fiche rédigée :</b> impact retenu pour un technicien : la sauvegarde hors ligne et testée fait toute la différence.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <div class="block">
+      <h3 class="sub-title reveal">Dernières actualités</h3>
+      <p class="sub-lead reveal">Ce que j’ai retenu ces derniers mois.</p>
+      <div class="news">
+        <article class="card reveal">
+          <div class="card-top"><span class="tag">19 nov. 2026</span></div>
+          <h3>Les sauvegardes, nouvelle cible des pirates</h3>
+          <p>Une étude de Rubrik montre que 28 % des entreprises attaquées mettent plus de six semaines à redémarrer.</p>
+          <details class="more">
+            <summary>Lire l’analyse</summary>
+            <div class="more-body">
+              <h4>Ce qui s’est passé</h4>
+              <p>L’étude couvre près de 17 000 incidents entre janvier et octobre 2026. Le délai médian de restauration est de 20 jours, et 9 des 10 groupes de rançongiciel les plus actifs ont réussi à atteindre les données de sauvegarde. La porte d’entrée la plus fréquente reste une faille non corrigée (54 %).</p>
+              <h4>Pourquoi c’est important</h4>
+              <p>La sauvegarde n’est plus une « dernière ligne de défense » intouchable : les pirates la cherchent en priorité pour empêcher la restauration.</p>
+              <h4>Impact pour un technicien SISR</h4>
+              <p>Isoler le serveur de sauvegarde (VLAN dédié, comptes d’administration séparés), garder une copie hors ligne ou immuable, et appliquer les correctifs rapidement.</p>
+            </div>
+          </details>
+          <div class="src">Source : <a href="https://itbrief.co.uk/story/rubrik-warns-ransomware-recovery-can-take-six-weeks" target="_blank" rel="noopener">IT Brief</a></div>
+        </article>
+        <article class="card reveal">
+          <div class="card-top"><span class="tag">10 nov. 2026</span></div>
+          <h3>Plus de 1 000 victimes revendiquées en octobre</h3>
+          <p>Le bilan mensuel de Bitdefender recense 1 072 victimes de rançongiciels publiées en octobre 2026.</p>
+          <details class="more">
+            <summary>Lire l’analyse</summary>
+            <div class="more-body">
+              <h4>Ce qui s’est passé</h4>
+              <p>Les groupes les plus actifs sont N0n, The Gentlemen, Qilin, Akira et Booba Team. Bitdefender ramène le total à 946 victimes, car le nouveau groupe N0n gonfle artificiellement ses chiffres pour se faire connaître.</p>
+              <h4>Pourquoi c’est important</h4>
+              <p>Le volume d’attaques reste très élevé, et de nouveaux groupes apparaissent chaque mois. Même les chiffres des pirates sont à vérifier.</p>
+              <h4>Impact pour un technicien SISR</h4>
+              <p>Bitdefender recommande de séparer les sauvegardes de l’infrastructure principale et de tester régulièrement la restauration.</p>
+            </div>
+          </details>
+          <div class="src">Source : <a href="https://www.bitdefender.com/en-au/blog/businessinsights/bitdefender-threat-debrief-november-2026" target="_blank" rel="noopener">Bitdefender</a></div>
+        </article>
+        <article class="card reveal">
+          <div class="card-top"><span class="tag">14 oct. 2026</span></div>
+          <h3>Active Directory, l’oublié des sauvegardes</h3>
+          <p>Selon le rapport 2026 de Semperis, seules 31 % des organisations françaises sauvegardent spécifiquement leurs systèmes d’identité.</p>
+          <details class="more">
+            <summary>Lire l’analyse</summary>
+            <div class="more-body">
+              <h4>Ce qui s’est passé</h4>
+              <p>En France, 40 % des organisations interrogées disent avoir subi une attaque visant leurs infrastructures d’identité, comme l’Active Directory. Pourtant, seules 30 % ont automatisé leur restauration.</p>
+              <h4>Pourquoi c’est important</h4>
+              <p>Restaurer les fichiers ne suffit pas : sans annuaire sain, personne ne peut se reconnecter et l’entreprise reste à l’arrêt.</p>
+              <h4>Impact pour un technicien SISR</h4>
+              <p>Inclure l’Active Directory dans le plan de sauvegarde, avec une procédure de restauration écrite et testée.</p>
+            </div>
+          </details>
+          <div class="src">Source : <a href="https://www.solutions-numeriques.com/?p=250990" target="_blank" rel="noopener">Solutions Numériques</a></div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="realisations">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Réalisations de projet</span>
+      <h2>Mes réalisations</h2>
+    </div>
+    <div class="projects" id="projects"></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Kahil Khamis — BTS SIO SISR</span>
+    <a href="mailto:kahilssj@gmail.com">kahilssj@gmail.com</a>
+  </div>
+</footer>
+
+<script>
+const SKILLS = [
+  ['Réseaux TCP/IP', 2, 'Adressage, routage, services réseau'],
+  ['Windows Server / Active Directory', 1, 'Domaine, utilisateurs, GPO'],
+  ['Virtualisation', 2, 'VMware · VirtualBox'],
+  ['Support utilisateurs', 1, 'Helpdesk N1 / N2'],
+  ['Supervision & sécurité du SI', 2, 'Surveillance et protection'],
+  ['Linux', 1, 'Premières manipulations en machine virtuelle']
+];
+const LEVELS = ['Notions', 'Intermédiaire', 'Avancé'];
+
+document.getElementById('skills').innerHTML = `
+  <thead><tr><th>Compétence</th>${LEVELS.map(l => `<th>${l}</th>`).join('')}</tr></thead>
+  <tbody>${SKILLS.map(([name, lvl, desc]) => `
+    <tr><td><b>${name}</b><small>${desc}</small></td>${LEVELS.map((l, i) => `<td>${i + 1 === lvl ? `<span class="lv lv${lvl}" aria-label="${l}">✓</span>` : '<span class="off"></span>'}</td>`).join('')}</tr>`).join('')}
+  </tbody>`;
+
+const PROJECTS = [];
+
+document.getElementById('projects').innerHTML = PROJECTS.length
+  ? PROJECTS.map(p => `
+    <article class="card reveal">
+      <div class="card-top">${(p.tags || []).map(t => `<span class="tag">${t}</span>`).join('')}</div>
+      <h3>${p.title}</h3>
+      <p>${p.desc}</p>
+      ${p.link ? `<a href="${p.link}" class="btn btn-sm" style="margin-top:18px">Voir la documentation →</a>` : ''}
+    </article>`).join('')
+  : `<div class="empty reveal"><div class="exp-logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div><h3>Bientôt disponible</h3><p>Mes réalisations de projet arrivent prochainement.</p></div>`;
+
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in');
+    io.unobserve(e.target);
+  });
+}, { threshold: .15 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+const links = document.querySelectorAll('.links a');
+const spy = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+  });
+}, { rootMargin: '-45% 0px -50% 0px' });
+document.querySelectorAll('main section').forEach(s => spy.observe(s));
+</script>
+<script>
+(()=>{const c=document.getElementById('ocean'),x=c.getContext('2d'),root=document.documentElement,ab=document.getElementById('abyss'),dm=document.getElementById('dm'),rm=matchMedia('(prefers-reduced-motion: reduce)').matches;let w,h,deep=0,bub=[],snow=[],glow=[],fish=[];
+const R=(a,b)=>a+Math.random()*(b-a);
+function size(){const d=devicePixelRatio||1;w=innerWidth;h=innerHeight;c.width=w*d;c.height=h*d;x.setTransform(d,0,0,d,0,0);
+bub=Array.from({length:40},()=>({x:R(0,w),y:R(0,h),r:R(1.5,6),v:R(.3,1.2),o:R(0,6.28)}));
+snow=Array.from({length:Math.round(w*h/9000)},()=>({x:R(0,w),y:R(0,h),r:R(.5,1.6),v:R(.05,.25)}));
+glow=Array.from({length:45},()=>({x:R(0,w),y:R(0,h),r:R(1,2.6),p:R(0,6.28),c:Math.random()<.5?'127,227,255':Math.random()<.5?'46,204,113':'214,140,255',vx:R(-.15,.15),vy:R(-.1,.1)}));
+fish=Array.from({length:7},(_,i)=>({x:R(-w,w),y:R(h*.15,h*.75),s:R(.6,1.3),v:R(.4,1.1)*(i%2?1:-1)}))}
+function onScroll(){const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);deep=Math.min(1,scrollY/max);root.style.setProperty('--deep',deep.toFixed(3));root.style.setProperty('--light',(1-deep*1.3).toFixed(3));ab.style.opacity=(deep*.75).toFixed(3);dm.textContent=Math.round(deep*deep*3800)+' m'}
+function drawFish(f){const a=Math.max(0,1-deep*1.6);if(a<=0)return;x.save();x.globalAlpha=.35*a;x.translate(f.x,f.y);x.scale(f.v>0?f.s:-f.s,f.s);x.fillStyle='#bfefff';x.beginPath();x.ellipse(0,0,16,6,0,0,6.28);x.fill();x.beginPath();x.moveTo(-14,0);x.lineTo(-24,-7);x.lineTo(-24,7);x.closePath();x.fill();x.restore()}
+function frame(t){x.clearRect(0,0,w,h);const light=Math.max(0,1-deep*1.4);
+for(const s of snow){x.globalAlpha=.25+.35*deep;x.fillStyle='#d8f3ff';x.beginPath();x.arc(s.x,s.y,s.r,0,6.28);x.fill();if(!rm){s.y+=s.v;if(s.y>h)s.y=-2}}
+for(const f of fish){drawFish(f);if(!rm){f.x+=f.v;f.y+=Math.sin(t/900+f.x/80)*.15;if(f.v>0&&f.x>w+40)f.x=-40;if(f.v<0&&f.x<-40)f.x=w+40}}
+for(const b of bub){x.globalAlpha=.15+.45*light;x.strokeStyle='#e6fbff';x.lineWidth=1;x.beginPath();x.arc(b.x+Math.sin(t/700+b.o)*4,b.y,b.r,0,6.28);x.stroke();if(!rm){b.y-=b.v;if(b.y<-10){b.y=h+10;b.x=R(0,w)}}}
+if(deep>.15)for(const g of glow){const a=Math.min(1,(deep-.15)*1.6)*(.4+.6*Math.abs(Math.sin(g.p+t/900)));x.globalAlpha=a;const gr=x.createRadialGradient(g.x,g.y,0,g.x,g.y,g.r*6);gr.addColorStop(0,'rgba('+g.c+',1)');gr.addColorStop(1,'rgba('+g.c+',0)');x.fillStyle=gr;x.beginPath();x.arc(g.x,g.y,g.r*6,0,6.28);x.fill();if(!rm){g.x+=g.vx;g.y+=g.vy;if(g.x<0||g.x>w)g.vx*=-1;if(g.y<0||g.y>h)g.vy*=-1}}
+x.globalAlpha=1;if(!rm)requestAnimationFrame(frame)}
+size();onScroll();addEventListener('resize',()=>{size();onScroll()});addEventListener('scroll',onScroll,{passive:true});requestAnimationFrame(frame)})();
+</script>
+</body>
+</html>
